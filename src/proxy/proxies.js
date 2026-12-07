@@ -49,6 +49,11 @@ const socketProxy = makeProxy(API_ORIGIN, {
 });
 const publicCompatProxy = makeProxy(API_ORIGIN);
 
+// Videollamada con Papá Noel: página estática que sirve la API en /navidad/.
+const navidadProxy = makeProxy(API_ORIGIN, {
+  pathRewrite: (p) => `/navidad${ensureSlashStart(p)}`,
+});
+
 module.exports = {
   shopAssetsFirstProxy,
   shopProxy,
@@ -58,5 +63,6 @@ module.exports = {
   apiProxy,
   apiV1CompatProxy,
   publicCompatProxy,
+  navidadProxy,
   socketProxy,
 };

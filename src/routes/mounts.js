@@ -21,6 +21,7 @@ const {
   publicCompatProxy,
   apiProxy,
   socketProxy,
+  navidadProxy,
 } = require("../proxy/proxies");
 
 function registerMounts(app) {
@@ -69,6 +70,10 @@ function registerMounts(app) {
   app.use("/public/", publicCompatProxy);
   app.use("/api/", apiProxy);
   app.use("/socket.io/", socketProxy);
+
+  // Videollamada con Papá Noel (la página usa rutas relativas: /navidad -> /navidad/)
+  app.get("/navidad", (req, res, next) => (req.path === "/navidad" ? res.redirect(301, "/navidad/") : next()));
+  app.use("/navidad/", navidadProxy);
 }
 
 module.exports = { registerMounts };
