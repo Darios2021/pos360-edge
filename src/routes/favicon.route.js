@@ -11,6 +11,13 @@ const {
   APPLE_TOUCH_STORAGE_URL,
   BRAND_ASSET_VERSION,
 } = require("../config");
+const { getBranding } = require("../og/branding");
+
+// El favicon cargado en Marca gana; FAVICON_STORAGE_URL queda de respaldo.
+async function faviconTarget(fallback) {
+  const b = await getBranding().catch(() => null);
+  return (b && b.favicon_url) || fallback;
+}
 
 function addVersionParam(url, key, version) {
   if (!url) return url;
@@ -38,9 +45,9 @@ function assetVersion() {
   return `${y}${m}${day}`;
 }
 
-router.get("/favicon.ico", (req, res) => {
+router.get("/favicon.ico", async (req, res) => {
   const v = assetVersion();
-  const target = addVersionParam(FAVICON_STORAGE_URL, "v", v);
+  const target = addVersionParam(await faviconTarget(FAVICON_STORAGE_URL), "v", v);
 
   // cache corto en el browser para que no quede pegado
   res.setHeader("Cache-Control", "public, max-age=300"); // 5 min
@@ -48,9 +55,9 @@ router.get("/favicon.ico", (req, res) => {
   return res.redirect(302, target);
 });
 
-router.get("/apple-touch-icon.png", (req, res) => {
+router.get("/apple-touch-icon.png", async (req, res) => {
   const v = assetVersion();
-  const target = addVersionParam(APPLE_TOUCH_STORAGE_URL, "v", v);
+  const target = addVersionParam(await faviconTarget(APPLE_TOUCH_STORAGE_URL), "v", v);
 
   res.setHeader("Cache-Control", "public, max-age=300");
   res.setHeader("X-EDGE-HIT", "apple-touch-redirect");

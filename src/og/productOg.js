@@ -266,7 +266,12 @@ async function fetchProductOg(productId, branchId) {
     // ✅ Versionado imagen (v=...)
     const baseImg = imageAbs || OG_IMAGE_DEFAULT;
     const v = deriveImageVersion(baseImg, id, br);
-    const versionedImage = addVersionParam(baseImg, "v", v);
+    // Las fotos están en .webp y WhatsApp no siempre las muestra: si el
+    // producto tiene foto, va la versión JPG 1200x630 que arma la API.
+    const jpgImg = imageAbs
+      ? `${PUBLIC_BASE_URL}${ensureSlashStart(API_BASE)}/public/products/${encodeURIComponent(id)}/og.jpg`
+      : baseImg;
+    const versionedImage = addVersionParam(jpgImg, "v", v);
 
     return {
       ogTitle: titleBase,

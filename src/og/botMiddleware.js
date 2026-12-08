@@ -6,6 +6,7 @@ const { SHOP_UPSTREAM, FRONTEND_INDEX_PATH, OG_BRANCH_ID } = require("../config"
 const { joinPrefix } = require("../utils/path");
 const { isBot, wantsHtml, replaceTokens, matchProductId } = require("./html");
 const { fetchProductOg } = require("./productOg");
+const { getBranding } = require("./branding");
 
 async function fetchUpstreamHtml(pathname) {
   const url = `${String(SHOP_UPSTREAM).replace(/\/+$/, "")}${pathname}`;
@@ -55,7 +56,9 @@ async function botOgMiddleware(req, res, next) {
     const branchId = (req.query && req.query.branch_id ? String(req.query.branch_id) : "") || OG_BRANCH_ID;
 
     const og = pid ? await fetchProductOg(pid, branchId) : null;
-    const patched = replaceTokens(body, req, og);
+    const branding = await getBranding().catch(() => null);
+    const overrides = branding?.favicon_url ? { ...(og || {}), faviconUrl: branding.favicon_url } : og;
+    const patched = replaceTokens(body, req, overrides);
 
     res.status(status);
     res.setHeader("Content-Type", "text/html; charset=utf-8");
