@@ -44,10 +44,10 @@ const APP_INDEX_PATH = env("APP_INDEX_PATH", "/shop/app/");
 
 // OG defaults
 const OG_SITE_NAME = env("OG_SITE_NAME", "San Juan Tecnología");
-const OG_TITLE_DEFAULT = env("OG_TITLE_DEFAULT", "San Juan Tecnología | Tienda");
+const OG_TITLE_DEFAULT = env("OG_TITLE_DEFAULT", "San Juan Tecnología | Tienda online");
 const OG_DESCRIPTION_DEFAULT = env(
   "OG_DESCRIPTION_DEFAULT",
-  "Electrónica, ecommerce, sistemas POS y soluciones tecnológicas para empresas."
+  "Tienda online de tecnología: auriculares, cargadores, audio, seguridad y electro. Retiro en el local en San Juan o envío a domicilio."
 );
 
 // ✅ Por defecto apuntá a tu og estable en storage si no lo seteás por env
